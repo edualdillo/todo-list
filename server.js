@@ -10,6 +10,10 @@ app.get("/api/saludo", (req, res) => {
 res.json({ mensaje: "Hola desde el servidor" });
 });
 
+app.get("/api/curso", (req, res) => {
+res.json({ mensaje: "curso: 1º DAW, alumno: 18" });
+});
+
 app.listen(3000, () => {
 console.log("Servidor en http://localhost:3000");
 });

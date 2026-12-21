@@ -14,6 +14,28 @@ app.get("/api/curso", (req, res) => {
 res.json({ mensaje: "curso: 1º DAW, alumno: 18" });
 });
 
+let tareas=[
+    {id: 1, titulo: "Aprender Express", completada=false}
+];
+let siguienteId = 2;
+app.get("/api/tareas", (req,res)=> {
+    res.json(tareas);
+})
+
+app.post("/api/tarea",(req,res)=>{
+    const titulo = req.body.titulo;
+    if (typeof titulo !== "string"|| !titulo.trim()){
+        return res.status(400).json({ error: "El titulo es obligatorio"});
+    }
+    const tarea={
+        id: siguienteId++,
+        titulo: titulo.trim(),
+        completada: false
+    };
+    tareas.push(tarea);
+    res.status(201).json(tarea);
+});
+
 app.listen(3000, () => {
 console.log("Servidor en http://localhost:3000");
 });
